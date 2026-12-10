@@ -1,0 +1,4 @@
+method,global_similarity,intra_class_similarity,head,medium,tail
+ImageNet-LT,0.283,0.691,0.691,0.686,0.683
+LTGC-Reimplement,0.284,0.774,0.774,0.772,0.778
+CGIE,0.306,0.771,0.769,0.770,0.774

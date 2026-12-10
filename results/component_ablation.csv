@@ -1,0 +1,5 @@
+setting,description_model,image_model,clip_filter,overall,head,medium,tail
+A,Qwen3-8B-Instruct,SDXL-base-1.0-runtime-fp16,false,52.76,59.77,50.55,41.40
+B,DeepSeek-V4-Flash,SDXL-base-1.0-runtime-fp16,false,53.63,60.00,51.30,44.28
+C,DeepSeek-V4-Flash,FLUX.2 Klein 4B,false,53.49,60.46,50.55,44.56
+D,DeepSeek-V4-Flash,FLUX.2 Klein 4B,true,55.42,61.78,52.87,46.86

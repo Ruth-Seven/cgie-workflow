@@ -1,0 +1,4 @@
+score_group,audited,mismatched,mismatch_rate
+below_0.22,278,104,37.41%
+0.22_and_above,200,28,14.00%
+total,478,132,27.62%

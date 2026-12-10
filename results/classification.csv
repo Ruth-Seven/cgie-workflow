@@ -1,0 +1,11 @@
+method,epochs,target_per_class,overall,head,medium,tail,notes
+Baseline,100,0,48.59,61.50,46.75,20.47,real training data only
+LTGC-Reimplement,100,100,52.84,59.31,50.35,43.77,tail-focused augmentation
+LTGC-Reimplement,100,100,55.40,62.40,52.77,45.36,100 synthetic images for each of 1000 classes
+CGIE,100,100,55.42,61.78,52.87,46.86,tail-focused augmentation
+CGIE,100,300,57.72,63.86,54.97,50.33,larger-scale ImageNet-LT run
+ChatDiff,90,1000,50.70,61.30,52.20,41.10,published comparison
+ChatDiff,200,1000,57.30,65.10,55.80,44.70,published comparison
+DiffuLT,100,300,56.40,63.30,55.60,39.40,published comparison
+SAU,180,5-1280,53.70,62.30,51.70,37.20,published comparison
+DisCL,,,41.30,52.70,37.70,21.40,published comparison; ResNet-10
