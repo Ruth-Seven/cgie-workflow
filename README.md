@@ -25,7 +25,7 @@ See [data and manifest formats](docs/DATA.md), [environment details](docs/ENVIRO
 
 ### ImageNet-LT classification
 
-Balanced Softmax ResNet-50, 100 epochs, 224×224 input; the reported training run used 8× NVIDIA RTX 4090. Values are Top-1 accuracy (%). (N_t) is the target training samples per class.
+Balanced Softmax ResNet-50, 100 epochs, 224×224 input; the reported training run used 8× NVIDIA RTX 4090. Values are Top-1 accuracy (%). `N_t` is the target number of training samples per class.
 
 | Method | Epochs | `N_t` | Overall | Head | Medium | Tail |
 |---|---:|---:|---:|---:|---:|---:|
