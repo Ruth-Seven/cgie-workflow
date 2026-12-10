@@ -32,7 +32,7 @@ Comparative-method values are reported from their respective publications, not r
 
 ## CGIE generation settings
 
-Qwen3-VL-8B-Instruct for parent categories and image descriptions; DeepSeek-V4-Flash at temperature 0.7 for description extension; FLUX.2 Klein 4B in BF16 at 4 steps, guidance 1.0, and 256×256; CLIP threshold 0.22; target count 100 per class. The thesis reports about five hours on eight GPUs; the L40 host available during release preparation had four L40 GPUs, so elapsed time will differ.
+Qwen3-VL-8B-Instruct for parent categories and image descriptions; DeepSeek-V4-Flash at temperature 0.7 for description extension; FLUX.2 Klein 4B in BF16 at 4 steps, guidance 1.0, and 256×256; CLIP threshold 0.22; target count 100 per class. The recorded run took about five hours on eight GPUs; the L40 host available during release preparation had four L40 GPUs, so elapsed time will differ.
 
 ## Machine-readable results
 
