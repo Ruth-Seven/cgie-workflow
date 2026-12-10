@@ -46,8 +46,6 @@ The `N_t=100` run produced 34,347 accepted CGIE images for classes with fewer th
 | C | DeepSeek-V4-Flash | FLUX.2 Klein 4B | Off | 53.49 | 60.46 | 50.55 | 44.56 |
 | D (CGIE) | DeepSeek-V4-Flash | FLUX.2 Klein 4B | On | 55.42 | 61.78 | 52.87 | 46.86 |
 
-Removing the same-parent constraint reduced accuracy from 55.42/61.78/52.87/46.86 to 53.77/60.98/50.93/43.88 (Overall/Head/Medium/Tail).
-
 ### Generation and quality-control settings
 
 | Stage | Setting reported in Chapter 3 |
@@ -57,14 +55,8 @@ Removing the same-parent constraint reduced accuracy from 55.42/61.78/52.87/46.8
 | Image editing | FLUX.2 Klein 4B, BF16, 4 steps, guidance 1.0, 256×256 |
 | CLIP semantic gate | Threshold 0.22 |
 | Target count | 100 images per class |
-| Generation run | 8 GPUs, about 5 hours, 34,347 accepted images |
-| Five-round CLIP pass rate | 97.32% |
 
-The threshold audit sampled 478 candidates: 132 were judged class-mismatched (27.62%). Below 0.22, 104/278 were mismatched (37.41%); at or above 0.22, 28/200 were mismatched (14%). CLIP is a quality gate, not a guarantee of fine-grained correctness.
-
-The CLIP text-embedding description-diversity analysis reported global/intra-class cosine similarity of 0.306/0.771 for CGIE, compared with 0.283/0.691 for real ImageNet-LT captions and 0.284/0.774 for LTGC-Reimplement. Lower within-class similarity indicates more diverse descriptions; generated descriptions remain more similar within a class than the original real captions. Full group values are in [`results/description_diversity.csv`](results/description_diversity.csv).
-
-Machine-readable result tables are in [`results/`](results/); methodology and limitations are in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
+The main experiment and component-ablation data are available as [CSV files](results/). Full protocol details are in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
 ## Quick start
 

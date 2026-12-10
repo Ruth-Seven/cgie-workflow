@@ -1,3 +1,0 @@
-method,target_per_class,vlm,extension_model,extension_temperature,image_model,dtype,steps,guidance,image_size,clip_threshold,accepted_images,pass_rate_5_rounds,gpus,elapsed_hours
-LTGC-Reimplement,100,Qwen3-VL-8B-Instruct,Qwen3-8B-Instruct,0.75,SDXL-base-1.0-runtime-fp16,BF16,4,1.0,1024x1024,0.22,100000,93.92%,not specified,30
-CGIE,100,Qwen3-VL-8B-Instruct,DeepSeek-V4-Flash,0.7,FLUX.2 Klein 4B,BF16,4,1.0,256x256,0.22,34347,97.32%,8,5

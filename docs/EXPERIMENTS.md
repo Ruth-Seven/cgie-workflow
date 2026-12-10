@@ -1,22 +1,16 @@
-# Chapter 3 experiments and data
+# Chapter 3: experiments
 
-This page records the experiment settings and numeric results reported in Chapter 3 of the thesis. It distinguishes generation settings from downstream classifier evaluation. Generated images and classifier checkpoints are not included in this repository.
+This page contains the main ImageNet-LT classification experiment and the multi-component ablation reported in Chapter 3. Accuracy values are test Top-1 (%). The classifier results are thesis-reported; classifier training code and checkpoints are not included here.
 
-## ImageNet-LT classification protocol
+## Main experiment
 
-- Class groups are defined by original training counts: Head >100, Medium 21–100, Tail ≤20.
-- The target count (N_t) is the number of training samples per class after augmentation. Generated images are only added to training; validation/test remain real and unchanged.
-- Classifier: ResNet-50 with Balanced Softmax; 100 epochs; 224×224 input; original-image batch size 256; base learning rate 0.02; 10 warm-up epochs; momentum 0.9; weight decay 5e-4; FP32.
-- Hardware reported for classifier experiments: 8× NVIDIA GeForce RTX 4090.
-- Metrics are test Top-1 accuracy (%).
+Protocol: Balanced Softmax ResNet-50, 100 epochs, 224×224 input, batch size 256, learning rate 0.02, 10 warm-up epochs, momentum 0.9, weight decay 5e-4, FP32, 8× NVIDIA RTX 4090. Head/Medium/Tail groups use original class counts: >100, 21–100, and ≤20.
 
-## Main results
-
-| Method | Epoch | (N_t) | Overall | Head | Medium | Tail |
+| Method | Epochs | N_t | Overall | Head | Medium | Tail |
 |---|---:|---:|---:|---:|---:|---:|
 | Baseline | 100 | 0 | 48.59 | 61.50 | 46.75 | 20.47 |
 | LTGC-Reimplement | 100 | 100 | 52.84 | 59.31 | 50.35 | 43.77 |
-| LTGC-Reimplement | 100 | 100 × 1,000 classes | 55.40 | 62.40 | 52.77 | 45.36 |
+| LTGC-Reimplement | 100 | 100 (all 1,000 classes) | 55.40 | 62.40 | 52.77 | 45.36 |
 | CGIE | 100 | 100 | 55.42 | 61.78 | 52.87 | 46.86 |
 | CGIE | 100 | 300 | 57.72 | 63.86 | 54.97 | 50.33 |
 | ChatDiff | 90 | 1,000 | 50.70 | 61.30 | 52.20 | 41.10 |
@@ -25,61 +19,22 @@ This page records the experiment settings and numeric results reported in Chapte
 | SAU | 180 | 5–1,280 | 53.70 | 62.30 | 51.70 | 37.20 |
 | DisCL | — | — | 41.30 | 52.70 | 37.70 | 21.40 |
 
-Comparisons to other publications use their reported settings and should not be interpreted as a controlled re-run under a shared implementation.
+Comparative-method values are reported from their respective publications, not re-runs with this repository. CGIE at N_t=100 produced 34,347 accepted training images for classes with fewer than 100 original samples.
 
-## Component ablation, (N_t=100)
+## Multi-component ablation (N_t=100)
 
-| Setting | Description model | Image model | CLIP gate | Overall | Head | Medium | Tail |
+| Setting | Description model | Image model | CLIP filter | Overall | Head | Medium | Tail |
 |---|---|---|---|---:|---:|---:|---:|
 | A | Qwen3-8B-Instruct | SDXL-base-1.0-runtime-fp16 | No | 52.76 | 59.77 | 50.55 | 41.40 |
 | B | DeepSeek-V4-Flash | SDXL-base-1.0-runtime-fp16 | No | 53.63 | 60.00 | 51.30 | 44.28 |
 | C | DeepSeek-V4-Flash | FLUX.2 Klein 4B | No | 53.49 | 60.46 | 50.55 | 44.56 |
 | D (CGIE) | DeepSeek-V4-Flash | FLUX.2 Klein 4B | Yes | 55.42 | 61.78 | 52.87 | 46.86 |
 
-## Context matching ablation
+## CGIE generation settings
 
-| Reference selection | Overall | Head | Medium | Tail |
-|---|---:|---:|---:|---:|
-| Random class image | 53.77 | 60.98 | 50.93 | 43.88 |
-| Different class, same parent (CGIE) | 55.42 | 61.78 | 52.87 | 46.86 |
+Qwen3-VL-8B-Instruct for parent categories and image descriptions; DeepSeek-V4-Flash at temperature 0.7 for description extension; FLUX.2 Klein 4B in BF16 at 4 steps, guidance 1.0, and 256×256; CLIP threshold 0.22; target count 100 per class. The thesis reports about five hours on eight GPUs; the L40 host available during release preparation had four L40 GPUs, so elapsed time will differ.
 
-## Data generation settings
+## Machine-readable results
 
-| Method | Target | Model and settings | Generated data | Five-round pass rate | Elapsed time |
-|---|---|---|---:|---:|---:|
-| LTGC-Reimplement | 100 per class | Qwen3-VL-8B; Qwen3-8B at 0.75; SDXL runtime fp16, 4 steps, guidance 1.0, 1024×1024; CLIP 0.22 | 100,000 | 93.92% | ~30 h |
-| CGIE | 100 per class | Qwen3-VL-8B; DeepSeek-V4-Flash at 0.7; FLUX.2 Klein 4B BF16, 4 steps, guidance 1.0, 256×256; CLIP 0.22 | 34,347 accepted | 97.32% | ~5 h |
-
-The thesis reports the CGIE generation run used 8 GPUs. The L40 code host inventory observed for this release has 4× L40, so the reported time is not a runtime promise for the example configuration.
-
-## CLIP threshold audit
-
-The thesis sampled 478 generated candidates across score bins from 0.10 to 0.30 and manually judged class mismatch:
-
-| Score range | Audited | Mismatched | Mismatch rate |
-|---|---:|---:|---:|
-| Below 0.22 | 278 | 104 | 37.41% |
-| 0.22 and above | 200 | 28 | 14.00% |
-| Total | 478 | 132 | 27.62% |
-
-The threshold reduces, but does not eliminate, category mismatch. CLIP similarity does not guarantee fine-grained class correctness.
-
-## Machine-readable data
-
-- [`results/classification.csv`](../results/classification.csv): main downstream accuracy comparisons.
-- [`results/component_ablation.csv`](../results/component_ablation.csv): description model, image model, and CLIP ablation.
-- [`results/context_matching.csv`](../results/context_matching.csv): sibling versus random context.
-- [`results/generation.csv`](../results/generation.csv): generation counts, pass rates, times, and settings.
-- [`results/clip_audit.csv`](../results/clip_audit.csv): mismatch audit aggregates.
-- [`results/description_diversity.csv`](../results/description_diversity.csv): CLIP text-embedding similarity aggregates.
-
-
-## Description diversity
-
-Cosine similarity between CLIP text embeddings was used to compare description relationships. Similarity is not a direct image-diversity metric.
-
-| Source | Global similarity | Intra-class | Head | Medium | Tail |
-|---|---:|---:|---:|---:|---:|
-| ImageNet-LT | 0.283 | 0.691 | 0.691 | 0.686 | 0.683 |
-| LTGC-Reimplement | 0.284 | 0.774 | 0.774 | 0.772 | 0.778 |
-| CGIE | 0.306 | 0.771 | 0.769 | 0.770 | 0.774 |
+- [Main classification results](../results/classification.csv)
+- [Multi-component ablation](../results/component_ablation.csv)
