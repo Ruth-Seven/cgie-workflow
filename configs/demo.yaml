@@ -1,0 +1,35 @@
+# CPU-only validation config. Run with --dry-run; no model downloads or API calls.
+run_dir: ../runs/demo
+source:
+  descriptions: ../examples/tiny_data/descriptions.csv
+  progress: ../examples/tiny_data/progress
+  class_mapping: ../examples/tiny_data/class_semantics.json
+prompt_file: prompts.json
+sampling:
+  target_per_class: 2
+  seed: 20261210
+  category_strategy: sibling
+extension:
+  workers: 1
+  model: deepseek-v4-flash
+  max_cost_usd: 1
+  max_attempts: 2
+  max_tokens: 128
+  temperature: 0.7
+generation:
+  backend: flux-klein
+  model_path: black-forest-labs/FLUX.2-klein-4B
+  gpus: [0]
+  size: 256
+  steps: 4
+  guidance: 1.0
+  two_references: true
+  prompt_style: full
+  batch_size: 1
+  clip_threshold: 0.22
+  clip_batch_size: 1
+refine:
+  max_rounds: 2
+  seed_stride: 1000000
+  api_workers: 1
+  max_cost_usd: 1

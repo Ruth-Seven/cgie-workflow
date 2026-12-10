@@ -1,0 +1,38 @@
+# Example only: replace the data/model locations with paths on your own machine.
+# This config follows the L40 runner interface; paper results used 8 x RTX 4090.
+run_dir: ../runs/imagenet-lt-cgie
+source:
+  descriptions: ../data/imagenet-lt/descriptions.csv
+  progress: ../data/imagenet-lt/progress
+  class_mapping: ../data/imagenet-lt/class_semantics.json
+prompt_file: prompts.json
+sampling:
+  target_per_class: 100
+  seed: 20260905
+  category_strategy: sibling
+extension:
+  workers: 24
+  model: deepseek-v4-flash
+  max_cost_usd: 24
+  max_attempts: 3
+  max_tokens: 100
+  temperature: 0.7
+  scene_max_tokens: 40
+  scene_temperature: 0.2
+generation:
+  backend: flux-klein
+  model_path: ../models/flux/klein-4b
+  gpus: [0, 1, 2, 3]
+  size: 256
+  steps: 4
+  guidance: 1.0
+  two_references: true
+  prompt_style: short
+  batch_size: 1
+  clip_threshold: 0.22
+  clip_batch_size: 5
+refine:
+  max_rounds: 5
+  seed_stride: 1000000
+  api_workers: 24
+  max_cost_usd: 5

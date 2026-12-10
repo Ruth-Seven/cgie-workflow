@@ -1,0 +1,11 @@
+# L40 reference environment: Python 3.10.12, PyTorch 2.5.1+cu121,
+# diffusers 0.38.0, transformers 5.12.1, openai 2.43.0.
+# Install PyTorch separately from https://pytorch.org/get-started/locally/ to match your CUDA.
+accelerate==1.14.0
+diffusers==0.38.0
+huggingface_hub==1.20.0
+openai==2.43.0
+Pillow==12.2.0
+PyYAML==6.0.3
+transformers==5.12.1
+tqdm==4.68.3
