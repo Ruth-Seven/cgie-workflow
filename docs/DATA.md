@@ -13,7 +13,7 @@ python pipeline/prepare_inputs.py descriptions \
   --vlm-model /models/Qwen3-VL-8B-Instruct
 ```
 
-Both commands use only the training images. The `parents` command selects up to four real images per fine class, asks Qwen3-VL for a one-word parent, and saves `name (parent)` labels. Review and merge synonymous parent labels into the canonical parent groups used by the thesis (50 groups) before running `descriptions`; then pass that reviewed mapping to the description command. The `descriptions` command writes resumable `success_gpu0.csv` progress files. Point the generation config at that mapping, progress directory, and description CSV.
+Both commands use only the training images. The `parents` command selects up to four real images per fine class, asks Qwen3-VL for a one-word parent, and saves `name (parent)` labels. Review and merge synonymous parent labels into the project's 50 canonical groups before running `descriptions`; then pass that reviewed mapping to the description command. The `descriptions` command writes resumable `success_gpu0.csv` progress files. Point the generation config at that mapping, progress directory, and description CSV.
 
 ## Required inputs
 
@@ -34,8 +34,8 @@ The `examples/tiny_data` directory demonstrates the file shape. Run the quick-st
 - `run_dir/output/train/<label>/<sample_id>.png`: accepted candidates only.
 - `run_dir/output/failed.csv`: latest rejected candidates for review.
 
-The accepted generated images are intended for the training split. Do not add generated images to validation/test data. Determine Head/Medium/Tail groups from original class counts (the thesis uses Head >100, Medium 21–100, Tail ≤20), before adding generated samples.
+The accepted generated images are intended for the training split. Do not add generated images to validation/test data. Determine Head/Medium/Tail groups from original class counts (Head >100, Medium 21–100, Tail ≤20) before adding generated samples.
 
-## Example from Chapter 3
+## Example
 
 The target is an oystercatcher (`oystercatcher (bird)`) on a rocky shore. A little blue heron (`little blue heron (bird)`) is selected as same-parent context, standing in shallow water. The extension asks for the oystercatcher wading through tidal water while preserving its black-and-white plumage and orange-red bill. The edit uses the heron image for compatible water/setting context and excludes the heron subject. The target subject remains the label anchor.

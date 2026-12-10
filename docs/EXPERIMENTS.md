@@ -1,6 +1,6 @@
-# Chapter 3: experiments
+# Experiments
 
-This page contains the main ImageNet-LT classification experiment and the multi-component ablation reported in Chapter 3. Accuracy values are test Top-1 (%). The classifier results are thesis-reported; classifier training code and checkpoints are not included here.
+This page contains the main ImageNet-LT classification experiment and the multi-component ablation. Accuracy values are test Top-1 (%). Classifier training code and checkpoints are not included here.
 
 ## Main experiment
 

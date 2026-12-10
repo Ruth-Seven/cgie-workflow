@@ -2,7 +2,7 @@
 
 ## Goal
 
-Publish the thesis Chapter 3 Category-Guided Image Editing (CGIE) workflow as a small, runnable, documented repository. Keep the original L40 research implementation as the source of truth; adapt its filesystem assumptions and runtime setup without changing the method.
+Publish the Category-Guided Image Editing (CGIE) workflow as a small, runnable, documented repository. Keep the original L40 research implementation as the source of truth; adapt its filesystem assumptions and runtime setup without changing the method.
 
 ## Module boundaries
 

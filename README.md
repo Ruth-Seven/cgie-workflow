@@ -2,7 +2,7 @@
 
 CGIE is a data-generation project for long-tailed image classification. It builds synthetic **training** images by editing a real target image with guidance from a real image in a sibling class. The target image anchors class identity; the sibling image contributes compatible scene and composition context. CLIP filters candidates before they enter the augmented training manifest.
 
-This repository publishes the Chapter 3 workflow and generation code for the thesis **“面向长尾识别的大模型驱动的数据增强与对比学习研究”**. It does not redistribute ImageNet-LT, model weights, generated images, or the downstream classifier training code.
+This repository provides the CGIE workflow and generation code for long-tailed image classification. It does not redistribute ImageNet-LT, model weights, generated images, or the downstream classifier training code.
 
 ## Project goal
 
@@ -21,7 +21,7 @@ Given a long-tailed training set, produce class-preserving synthetic images to f
 
 See [data and manifest formats](docs/DATA.md), [environment details](docs/ENVIRONMENT.md), [method behavior](docs/BEHAVIOR.md), and the [oystercatcher example](examples/oystercatcher.md).
 
-## Chapter 3 experiment results
+## Experiment results
 
 ### ImageNet-LT classification
 
@@ -35,7 +35,7 @@ Balanced Softmax ResNet-50, 100 epochs, 224×224 input; the reported training ru
 | CGIE | 100 | 100 | 55.42 | 61.78 | 52.87 | 46.86 |
 | **CGIE** | **100** | **300** | **57.72** | **63.86** | **54.97** | **50.33** |
 
-The `N_t=100` run produced 34,347 accepted CGIE images for classes with fewer than 100 original training images. The `N_t=300` result is from the larger-scale ImageNet-LT run. These are thesis-reported results; this repository contains the image-generation pipeline, not the classifier training implementation or trained checkpoints.
+The `N_t=100` run produced 34,347 accepted CGIE images for classes with fewer than 100 original training images. The `N_t=300` result is from a larger-scale ImageNet-LT run. These are recorded experiment results; this repository contains the image-generation pipeline, not the classifier training implementation or trained checkpoints.
 
 ### Component ablation (`N_t=100`)
 
@@ -48,7 +48,7 @@ The `N_t=100` run produced 34,347 accepted CGIE images for classes with fewer th
 
 ### Generation and quality-control settings
 
-| Stage | Setting reported in Chapter 3 |
+| Stage | Experiment setting |
 |---|---|
 | Parent categories and image descriptions | Qwen3-VL-8B-Instruct |
 | Description extension | DeepSeek-V4-Flash, temperature 0.7 |
@@ -73,7 +73,7 @@ python pipeline/pipeline_flux.py run --config configs/demo.yaml --dry-run
 
 ### 2. Prepare a GPU environment
 
-The directly observed L40 software environment was Python 3.10.12, PyTorch 2.5.1+cu121, Diffusers 0.38.0, Transformers 5.12.1, and OpenAI SDK 2.43.0. Four NVIDIA L40 GPUs (44.4 GiB each) were visible on that host. The thesis classification experiment used 8× RTX 4090; hardware/runtime settings differ.
+The directly observed L40 software environment was Python 3.10.12, PyTorch 2.5.1+cu121, Diffusers 0.38.0, Transformers 5.12.1, and OpenAI SDK 2.43.0. Four NVIDIA L40 GPUs (44.4 GiB each) were visible on that host. The recorded classifier run used 8× RTX 4090; hardware/runtime settings differ.
 
 Install a PyTorch wheel matched to your driver/CUDA using the [PyTorch install selector](https://pytorch.org/get-started/locally/), then install the remaining dependencies:
 
@@ -96,7 +96,7 @@ python pipeline/prepare_inputs.py parents \
   --vlm-model /models/Qwen3-VL-8B-Instruct
 ```
 
-Review and canonicalize synonymous parent labels into the 50 parent groups used in the thesis, saving the reviewed mapping as `data/class_semantics.json`. Then describe the real training images:
+Review and canonicalize synonymous parent labels into the project's 50 parent groups, saving the reviewed mapping as `data/class_semantics.json`. Then describe the real training images:
 
 ```bash
 python pipeline/prepare_inputs.py descriptions \

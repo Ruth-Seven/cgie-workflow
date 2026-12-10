@@ -18,7 +18,7 @@
 | Text extension | DeepSeek-V4-Flash API, temperature 0.7 |
 | Semantic gate | Hugging Face Transformers CLIP, cosine threshold 0.22 |
 
-The reference environment inventory is distinct from the thesis result setting: Chapter 3 reports the full experiment on 8 × NVIDIA RTX 4090. Four L40s are the GPUs visible on the L40 host during this code inspection; matching the reported total runtime may require different hardware and parallelism.
+The benchmark run used 8 × NVIDIA RTX 4090. Four L40s were visible on the L40 host during code inspection; matching the recorded runtime may require different hardware and parallelism.
 
 ## Requirements
 

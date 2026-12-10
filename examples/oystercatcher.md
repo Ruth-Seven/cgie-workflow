@@ -1,6 +1,6 @@
-# Oystercatcher example (Chapter 3)
+# Oystercatcher example
 
-The thesis illustrates CGIE with a target oystercatcher and a sibling-class little blue heron. These are the textual prompts from the thesis; source images are omitted because they are ImageNet data.
+This example uses an oystercatcher target and a sibling-class little blue heron. Source images are omitted because they are ImageNet data.
 
 **Target image description**
 
