@@ -1,10 +1,25 @@
 # Input and output data
 
-The generation runner starts after the real-image semantic preparation stage. It consumes the parent-category mapping and image descriptions produced by the VLM workflow; this repository includes the prompt definitions and the expected files but does not redistribute ImageNet images or the L40's private dataset cache.
+The workflow includes a Qwen3-VL preparation entrypoint. It consumes a CSV manifest and readable class names; this repository does not redistribute ImageNet images or the L40's private dataset cache.
+
+```bash
+python pipeline/prepare_inputs.py parents \
+  --manifest data/train_manifest.csv --class-names data/class_names.json \
+  --output data/class_semantics.json --vlm-model /models/Qwen3-VL-8B-Instruct
+
+python pipeline/prepare_inputs.py descriptions \
+  --manifest data/train_manifest.csv --class-mapping data/class_semantics.json \
+  --progress data/description-progress --output data/descriptions.csv \
+  --vlm-model /models/Qwen3-VL-8B-Instruct
+```
+
+Both commands use only the training images. The `parents` command selects up to four real images per fine class, asks Qwen3-VL for a one-word parent, and saves `name (parent)` labels. Review and merge synonymous parent labels into the canonical parent groups used by the thesis (50 groups) before running `descriptions`; then pass that reviewed mapping to the description command. The `descriptions` command writes resumable `success_gpu0.csv` progress files. Point the generation config at that mapping, progress directory, and description CSV.
 
 ## Required inputs
 
 - `source.class_mapping`: JSON object mapping each numeric class label to a canonical string such as `oystercatcher (bird)`.
+- Input manifest: CSV with `label,image_path` columns. Include training images only. Paths resolve from the directory where commands are run.
+- `class_names.json`: JSON object mapping the same labels to readable fine-class names, such as `{"0": "oystercatcher"}`.
 - `source.progress`: directory containing `success_gpu*.csv` files. Each row has `label,image_path,description` (CSV quoting required when descriptions contain commas). `image_path` must resolve from the directory in which the runner is invoked.
 - `source.descriptions`: original description CSV path retained in the resolved config for provenance.
 - `prompt_file`: prompt templates. The included `configs/prompts.json` is derived from the L40 CGIE prompts.

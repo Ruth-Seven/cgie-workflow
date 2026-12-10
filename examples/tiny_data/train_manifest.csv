@@ -1,0 +1,3 @@
+label,image_path,split
+0,examples/tiny_data/images/0/sample.ppm,train
+1,examples/tiny_data/images/1/sample.ppm,train

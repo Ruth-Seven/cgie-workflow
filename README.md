@@ -18,6 +18,8 @@ Research implementation of the Chapter 3 CGIE pipeline for long-tailed image cla
 
 See the [architecture](docs/ARCHITECTURE.md), [behavior contract](docs/BEHAVIOR.md), [data preparation](docs/DATA.md), and [environment notes](docs/ENVIRONMENT.md). The thesis example is documented in [examples/oystercatcher.md](examples/oystercatcher.md).
 
+`pipeline/prepare_inputs.py` implements the Qwen3-VL parent-category and image-description steps. See [data preparation](docs/DATA.md) for commands and the CSV input schema.
+
 ## Quick start: validate a checkout
 
 Requires Python 3.10 or newer for the lightweight config/pipeline check. The command below reads the included tiny synthetic inputs, builds the target pool, and exits before loading any model or calling an API:

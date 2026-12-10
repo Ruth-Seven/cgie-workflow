@@ -13,6 +13,7 @@
 | OpenAI Python SDK | 2.43.0 |
 | GPUs visible on L40 | 4 × NVIDIA L40, 44.4 GiB each |
 | Edit model | FLUX.2 Klein 4B, BF16 |
+| VLM preparation | Qwen3-VL-8B-Instruct |
 | Edit parameters | 4 steps, guidance 1.0, 256 × 256 |
 | Text extension | DeepSeek-V4-Flash API, temperature 0.7 |
 | Semantic gate | Hugging Face Transformers CLIP, cosine threshold 0.22 |

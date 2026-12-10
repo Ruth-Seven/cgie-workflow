@@ -6,11 +6,12 @@ Publish the thesis Chapter 3 Category-Guided Image Editing (CGIE) workflow as a 
 
 ## Module boundaries
 
-- `cgie/domain/`: typed records and pure semantic rules (class identity, parent/sibling constraints, target counts).
-- `cgie/io/`: manifests, image paths, checkpoint and provenance persistence.
-- `cgie/backends/`: adapters for the VLM/LLM APIs, FLUX.2 Klein image editing, and CLIP scoring. Model/API initialization lives here.
-- `cgie/stages/`: parent mapping and description extraction, semantic extension, sibling reference sampling, image editing, CLIP filtering/refinement, final manifest construction.
-- `cgie/pipeline.py`: top-level orchestration only; reads like a stage sequence.
+- `pipeline/augmentation/records.py`: typed records for target images, sibling references, descriptions, and generation jobs.
+- `pipeline/augmentation/sampling.py`: class-parent pools, deterministic sibling selection, and target counts.
+- `model/vision_lmm.py`, `model/text_llm.py`, `pipeline/augmentation/image_backend.py`, `model/clip_score.py`: model/API initialization and inference adapters.
+- `pipeline/prepare_inputs.py`: parent mapping and source-image descriptions.
+- `pipeline/pipeline_flux.py`: top-level generation orchestration over sampling, extension, editing, CLIP filtering, and retry rounds.
+- `pipeline/augmentation/storage.py` and `results.py`: checkpoints, manifests, and reporting.
 - `configs/`: portable example config with environment variables and documented model/API requirements.
 - `examples/`: tiny synthetic manifest and prompt records only; no ImageNet assets or private experiment outputs.
 - `docs/`: behavior, architecture, reproducibility and L40 environment notes.
